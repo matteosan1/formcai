@@ -11,10 +11,10 @@ dependencies:
     sdk: flutter
   http: ^1.2.2
   image_picker: ^1.1.2
-  file_picker: ^8.1.2
+  file_picker: ^13.6.3
 
 dev_dependencies:
   lints: ^6.0.0
 
-# <uses-permission android:name="android.permission.INTERNET" />
-# <uses-permission android:name="android.permission.CAMERA" />
+flutter:
+  uses-material-design: true

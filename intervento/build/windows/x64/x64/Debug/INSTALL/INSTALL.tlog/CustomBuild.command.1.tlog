@@ -1,0 +1,10 @@
+^C:\SHARED\FORMCAI\INTERVENTO\BUILD\WINDOWS\X64\CMAKEFILES\45D5EB1D73F4D293395A97A028171106\INSTALL_FORCE.RULE
+setlocal
+cd .
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

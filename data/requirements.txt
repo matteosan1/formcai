@@ -1,0 +1,5 @@
+streamlit
+pandas
+gpxpy
+plotly
+numpy

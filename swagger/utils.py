@@ -2,6 +2,10 @@ import requests, urllib3, json, time, os
 
 from copy import deepcopy
 from datetime import datetime
+from pathlib import Path
+from pydantic import TypeAdapter
+
+from models import TracksDataset
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -14,7 +18,7 @@ FILE_PERCORSI_TDH = "percorsi_tdh.json"
 FILE_PERCORSI_OSM = "percorsi_osm.json"
 FILE_PERCORSI = "percorsi.json"
 
-def get(endpoint, delay=1.1, max_retries=8, proxy_wait=15.0):
+def get(endpoint, delay=1.1, max_retries=8, proxy_wait=15.0) -> dict:
     url = f"{BASE_URL.rstrip('/')}/{endpoint.lstrip('/')}"
     #print (url)
     proxy_attempts = 0
@@ -45,7 +49,7 @@ def get(endpoint, delay=1.1, max_retries=8, proxy_wait=15.0):
             print(f"[ERRORE {response.status_code}] su {url}: {response.text[:100]}")
             return {}
 
-def get_bbox_from_multipolygon(geojson_feature):
+def get_bbox_from_multipolygon(geojson_feature) -> str:
     lons = []
     lats = []
     for polygon in geojson_feature["geometry"]["coordinates"]:
@@ -55,7 +59,7 @@ def get_bbox_from_multipolygon(geojson_feature):
                 lats.append(lat)
     return f"{min(lons)},{min(lats)},{max(lons)},{max(lats)}"
 
-def download_sectors(filter):
+def download_sectors(filter) -> None:
     data = get("/api/v3/sectors/list")
  
     settori = {}
@@ -73,7 +77,7 @@ def download_sectors(filter):
     with open(FILE_SETTORI_DETTAGLIO, "w") as f:
         json.dump(dettaglio, f)
 
-def load_sectors():
+def load_sectors() -> tuple[list, list]:
     with open(FILE_SETTORI, "r") as f:
         settori = json.load(f)
 
@@ -82,18 +86,23 @@ def load_sectors():
 
     return settori, settori_dettaglio
 
-def load_percorsi(filename = FILE_PERCORSI):
+def load_percorsi(filename = FILE_PERCORSI) -> list:
     with open(filename, "r", encoding="utf-8") as f:
         percorsi = json.load(f)
     return percorsi
 
-def parse_date(date_str):
+def load_tracks(path: Path = Path(FILE_PERCORSI)) -> TracksDataset:
+    with path.open("r", encoding="utf-8") as f:
+        raw_data = json.load(f)
+    return TypeAdapter(TracksDataset).validate_python(raw_data)
+
+def parse_date(date_str) -> datetime:
     if not date_str:
         return datetime.min
     clean_str = str(date_str).replace("T", " ").replace("Z", "").split("+")[0]
     return datetime.fromisoformat(clean_str)
 
-def get_tdh_hiking_routes():
+def get_tdh_hiking_routes() -> None:
     if os.path.exists(FILE_PERCORSI_TDH):
         with open(FILE_PERCORSI_TDH, "r", encoding="utf-8") as f:
             percorsi = json.load(f)
@@ -155,7 +164,7 @@ def get_tdh_hiking_routes():
 
     print(f"\nRiepilogo: {nuovi} nuovi, {aggiornati} aggiornati, {ignorati} già recenti.")
 
-def get_osm_hiking_routes():        
+def get_osm_hiking_routes() -> None:        
     if os.path.exists(FILE_PERCORSI_OSM):
         with open(FILE_PERCORSI_OSM, "r", encoding="utf-8") as f:
             percorsi = json.load(f)
@@ -269,3 +278,8 @@ def merge_percorsi() -> None:
 
     with open(FILE_PERCORSI, "w") as f:
         json.dump(unito, f)
+
+def check_updates():
+    download_sectors("LSI")
+    #load_sectors()
+    merge_percorsi()

@@ -110,7 +110,7 @@ def main():
                 nuova_riga = [str(datetime.now()), nome_operatore, numero_sentiero, tratto_sentiero, tipo_intervento, descrizione_straordinaria, 
                               str(data_intervento), ", ".join(interventi_effettuati), km_auto, stato_tratto, note, ", ".join(link_foto), ", ".join(link_documentazione)]
                 
-                sheet = get_sheet()
+                sheet = get_sheet("spreadsheet_id")
                 sheet.append_row(nuova_riga)
                                                 
                 st.success("Dati salvati su Google Sheet e foto caricate su Drive!")
