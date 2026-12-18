@@ -1,38 +1,38 @@
 .streamlit/secrets.toml
 # Flutter / Dart build & tooling artifacts
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-build/
-coverage/
-*.iml
-*.ipr
-*.iws
-.packages
-.pub-cache/
-.pub/
+intervento/.dart_tool/
+intervento/.flutter-plugins
+intervento/.flutter-plugins-dependencies
+intervento/build/
+intervento/coverage/
+intervento/*.iml
+intervento/*.ipr
+intervento/*.iws
+intervento/.packages
+intervento/.pub-cache/
+intervento/.pub/
 pubspec.lock
 
 # Android
-android/**/captures/
-android/**/gradlew
-android/**/gradlew.bat
-android/**/local.properties
-android/**/GeneratedPluginRegistrant.java
-android/.gradle/
-android/key.properties
-android/app/debug/
-android/app/profile/
-android/app/release/
+intervento/android/**/captures/
+intervento/android/**/gradlew
+intervento/android/**/gradlew.bat
+intervento/android/**/local.properties
+intervento/android/**/GeneratedPluginRegistrant.java
+intervento/android/.gradle/
+intervento/android/key.properties
+intervento/android/app/debug/
+intervento/android/app/profile/
+intervento/android/app/release/
 
 # iOS / macOS (se mai lo estendi oltre Android)
-ios/Pods/
-ios/.symlinks/
-ios/Flutter/flutter_export_environment.sh
-ios/Flutter/Generated.xcconfig
-ios/Flutter/ephemeral/
-macos/Pods/
-macos/Flutter/ephemeral/
+intervento/ios/Pods/
+intervento/ios/.symlinks/
+intervento/ios/Flutter/flutter_export_environment.sh
+intervento/ios/Flutter/Generated.xcconfig
+intervento/ios/Flutter/ephemeral/
+intervento/macos/Pods/
+intervento/macos/Flutter/ephemeral/
 
 # IDE & OS
 .idea/
