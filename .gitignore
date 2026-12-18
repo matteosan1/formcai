@@ -1,1 +1,59 @@
 .streamlit/secrets.toml
+# Flutter / Dart build & tooling artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+*.iml
+*.ipr
+*.iws
+.packages
+.pub-cache/
+.pub/
+pubspec.lock
+
+# Android
+android/**/captures/
+android/**/gradlew
+android/**/gradlew.bat
+android/**/local.properties
+android/**/GeneratedPluginRegistrant.java
+android/.gradle/
+android/key.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+# iOS / macOS (se mai lo estendi oltre Android)
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+macos/Pods/
+macos/Flutter/ephemeral/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Python / Streamlit (opzionale, se convivono nello stesso repo)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.streamlit/secrets.toml
+
+# LaTeX build artifacts (opzionale)
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
